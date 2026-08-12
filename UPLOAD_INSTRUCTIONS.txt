@@ -1,0 +1,26 @@
+﻿AL DABS - Contact Dashboard Update Package
+
+Included in this update:
+1. Contact form now stores customer messages in the database.
+2. New admin section: /admin/contact-messages
+3. Updated database file with the new contact_messages table.
+4. Root deployment layout ready for /www/wwwroot/www.aldabs.online
+
+Server notes:
+- Use PHP 8.2 or newer.
+- Keep this nginx rewrite rule active:
+  location / {
+      try_files $uri $uri/ /index.php?$query_string;
+  }
+
+After upload:
+1. Extract into /www/wwwroot/www.aldabs.online
+2. Ensure write permissions on:
+   /www/wwwroot/www.aldabs.online/laravel/storage
+   /www/wwwroot/www.aldabs.online/laravel/bootstrap/cache
+   /www/wwwroot/www.aldabs.online/laravel/database
+   /www/wwwroot/www.aldabs.online/storage
+3. Run with PHP 8.2:
+   cd /www/wwwroot/www.aldabs.online/laravel
+   /www/server/php/82/bin/php artisan migrate --force
+   /www/server/php/82/bin/php artisan optimize:clear
